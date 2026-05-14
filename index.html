@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VentClean Agendamento</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#030816,#07132c,#091a38);
+color:white;
+padding:20px;
+min-height:100vh;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+.hero{
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+.logo{
+width:140px;
+height:140px;
+border-radius:50%;
+border:4px solid #00c3ff;
+object-fit:cover;
+box-shadow:0 0 25px rgba(0,195,255,0.5);
+}
+
+h1{
+margin-top:20px;
+font-size:48px;
+background:linear-gradient(90deg,#fff,#00c3ff,#76ffb4);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+margin-top:15px;
+line-height:1.7;
+color:#dbe8ff;
+font-size:16px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px rgba(0,195,255,0.3);
+}
+
+.card h2{
+color:#00c3ff;
+margin-bottom:10px;
+}
+
+.price{
+font-size:40px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.card ul{
+list-style:none;
+line-height:2;
+color:#dbe8ff;
+}
+
+.formBox{
+margin-top:35px;
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:30px;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+.formTitle{
+font-size:32px;
+margin-bottom:10px;
+color:#00c3ff;
+font-weight:bold;
+}
+
+.formDesc{
+color:#dbe8ff;
+margin-bottom:25px;
+line-height:1.7;
+}
+
+form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:18px;
+}
+
+input,select,textarea{
+padding:16px;
+border:none;
+border-radius:16px;
+background:rgba(255,255,255,0.08);
+color:white;
+outline:none;
+font-size:15px;
+}
+
+textarea{
+min-height:120px;
+resize:none;
+grid-column:1/-1;
+}
+
+select option{
+color:black;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+button{
+padding:18px;
+border:none;
+border-radius:18px;
+background:linear-gradient(90deg,#00c3ff,#0affb1);
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+width:100%;
+}
+
+button:hover{
+transform:scale(1.02);
+box-shadow:0 0 20px rgba(0,195,255,0.5);
+}
+
+footer{
+margin-top:40px;
+text-align:center;
+color:#cdd7f5;
+font-size:14px;
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:36px;
+}
+
+.logo{
+width:110px;
+height:110px;
+}
+
+.hero,
+.formBox{
+padding:25px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="hero">
+
+<img src="https://i.imgur.com/tBjUZmH.png" class="logo">
+
+<h1>VentClean</h1>
+
+<p class="subtitle">
+Agendamento online e profissional para limpeza de ventiladores residênciais.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h2>Plano Básico</h2>
+<div class="price">R$30</div>
+
+<ul>
+<li>✔ Limpeza externa</li>
+<li>✔ Higienização simples</li>
+<li>✔ Atendimento rápido</li>
+<li>✔ Ventilador pequeno</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h2>Plano Completo</h2>
+<div class="price">R$50</div>
+
+<ul>
+<li>✔ Desmontagem completa</li>
+<li>✔ Limpeza profunda</li>
+<li>✔ Acabamento premium</li>
+<li>✔ Brilho profissional</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h2>Plano Premium</h2>
+<div class="price">R$70</div>
+
+<ul>
+<li>✔ Serviço completo</li>
+<li>✔ Busca e entrega*</li>
+<li>✔ Atendimento prioritário</li>
+<li>✔ Revisão visual</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="formBox">
+
+<div class="formTitle">
+Agendar Serviço
+</div>
+
+<div class="formDesc">
+Preencha as informações abaixo para agendar sua limpeza diretamente pelo WhatsApp.
+</div>
+
+<form id="form">
+
+<input type="text" id="nome" placeholder="Seu nome" required>
+
+<input type="tel" id="telefone" placeholder="Seu WhatsApp" required>
+
+<select id="tipo">
+
+<option>Ventilador de Mesa</option>
+<option>Ventilador Turbo</option>
+<option>Ventilador de Coluna</option>
+<option>Ventilador Industrial</option>
+
+</select>
+
+<select id="plano">
+
+<option>Plano Básico - R$30</option>
+<option>Plano Completo - R$50</option>
+<option>Plano Premium - R$70</option>
+
+</select>
+
+<input type="date" id="data" required>
+
+<select id="horario">
+
+<option>08:00</option>
+<option>09:00</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+
+</select>
+
+<select id="entrega">
+
+<option>Cliente leva até a empresa</option>
+<option>Desejo retirada em casa</option>
+
+</select>
+
+<textarea id="obs" placeholder="Observações adicionais"></textarea>
+
+<div class="full">
+
+<button type="submit">
+AGENDAR PELO WHATSAPP
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<footer>
+VentClean © 2026 • Seu ventilador como novo
+</footer>
+
+</div>
+
+<script>
+
+document.getElementById('form').addEventListener('submit', function(e){
+
+e.preventDefault();
+
+const nome = document.getElementById('nome').value;
+const telefone = document.getElementById('telefone').value;
+const tipo = document.getElementById('tipo').value;
+const plano = document.getElementById('plano').value;
+const data = document.getElementById('data').value;
+const horario = document.getElementById('horario').value;
+const entrega = document.getElementById('entrega').value;
+const obs = document.getElementById('obs').value;
+
+const mensagem =
+`Olá VentClean! Gostaria de agendar um serviço.%0A%0A` +
+`👤 Nome: ${nome}%0A` +
+`📱 WhatsApp: ${telefone}%0A` +
+`💨 Tipo: ${tipo}%0A` +
+`🧾 Plano: ${plano}%0A` +
+`📅 Data: ${data}%0A` +
+`⏰ Horário: ${horario}%0A` +
+`🚚 Entrega: ${entrega}%0A` +
+`📝 Observações: ${obs}`;
+
+window.open(`https://wa.me/5521993505165?text=${mensagem}`, '_blank');
+
+});
+
+</script>
+
+</body>
+</html>
